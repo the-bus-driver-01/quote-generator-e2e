@@ -22,7 +22,8 @@ quote-generator/
 ├── tsconfig.node.json      # Build tool TS config (vite.config.ts)
 ├── tests/
 │   ├── cross-browser.spec.ts      # Playwright cross-browser E2E tests
-│   └── mobile-responsive.spec.ts  # Playwright E2E mobile responsiveness tests
+│   ├── mobile-responsive.spec.ts  # Playwright E2E mobile responsiveness tests
+│   └── production.spec.ts         # Playwright production smoke tests
 ├── public/
 │   ├── favicon.svg         # Favicon
 │   └── icons.svg           # Icon sprites
@@ -87,8 +88,10 @@ quote-generator/
 ## Testing
 - **Unit tests**: Vitest (`pnpm test`) — runs `src/**/*.test.ts`
 - **E2E / Cross-browser**: Playwright (`npx playwright test`) — runs `tests/*.spec.ts`
+- **Production smoke tests**: Playwright (`npx playwright test --project=production`) — runs `tests/production.spec.ts`
+  - Uses `PRODUCTION_URL` env var for real deployments, falls back to local preview server
 - **Browsers tested**: Chromium (Chrome), Firefox, WebKit (Safari), Edge
-- **Playwright config**: `playwright.config.ts` — builds production bundle then serves via `vite preview` on port 4173
+- **Playwright config**: `playwright.config.ts` — builds production bundle then serves via `vite preview` on port 4173; webServer is skipped when `PRODUCTION_URL` is set
 
 ## NPM Scripts
 | Script | Command | Purpose |

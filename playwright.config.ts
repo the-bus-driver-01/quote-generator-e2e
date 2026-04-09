@@ -1,12 +1,13 @@
 import { defineConfig, devices } from "@playwright/test";
 
+const productionURL = process.env.PRODUCTION_URL;
+
 export default defineConfig({
   testDir: "./tests",
   fullyParallel: true,
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 2 : 0,
   workers: process.env.CI ? 1 : undefined,
-<<<<<<< HEAD
   reporter: "html",
   use: {
     baseURL: "http://localhost:4173",
@@ -47,11 +48,21 @@ export default defineConfig({
       name: "small-android",
       use: { ...devices["Pixel 5"] },
     },
+    {
+      name: "production",
+      testMatch: "production.spec.ts",
+      use: {
+        ...devices["Desktop Chrome"],
+        baseURL: productionURL ?? "http://localhost:4173",
+      },
+    },
   ],
-  webServer: {
-    command: "pnpm build && pnpm preview --port 4173",
-    port: 4173,
-    reuseExistingServer: !process.env.CI,
-    timeout: 60_000,
-  },
+  webServer: productionURL
+    ? undefined
+    : {
+        command: "pnpm build && pnpm preview",
+        url: "http://localhost:4173",
+        reuseExistingServer: !process.env.CI,
+        timeout: 60_000,
+      },
 });
