@@ -1,5 +1,7 @@
 import { defineConfig, devices } from '@playwright/test';
 
+const productionURL = process.env.PRODUCTION_URL;
+
 export default defineConfig({
   testDir: './tests',
   fullyParallel: true,
@@ -28,11 +30,21 @@ export default defineConfig({
       name: 'edge',
       use: { ...devices['Desktop Edge'] },
     },
+    {
+      name: 'production',
+      testMatch: 'production.spec.ts',
+      use: {
+        ...devices['Desktop Chrome'],
+        baseURL: productionURL ?? 'http://localhost:4173',
+      },
+    },
   ],
-  webServer: {
-    command: 'pnpm build && pnpm preview',
-    url: 'http://localhost:4173',
-    reuseExistingServer: !process.env.CI,
-    timeout: 60_000,
-  },
+  webServer: productionURL
+    ? undefined
+    : {
+        command: 'pnpm build && pnpm preview',
+        url: 'http://localhost:4173',
+        reuseExistingServer: !process.env.CI,
+        timeout: 60_000,
+      },
 });
