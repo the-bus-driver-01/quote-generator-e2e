@@ -23,18 +23,26 @@ quote-generator/
 │   └── icons.svg           # Icon sprites
 └── src/
     ├── main.tsx            # App entry — renders <App /> into #root
-    ├── App.tsx             # Root component
-    ├── App.css             # Component styles
-    ├── index.css           # Global styles
+    ├── App.tsx             # Root component (renders QuoteGenerator)
+    ├── App.css             # App-level styles
+    ├── index.css           # Global styles & CSS custom properties
     ├── vite-env.d.ts       # Vite type declarations
-    └── assets/
-        ├── react.svg       # React logo
-        ├── vite.svg        # Vite logo
-        └── hero.png        # Hero image
+    ├── assets/
+    │   ├── react.svg       # React logo
+    │   ├── vite.svg        # Vite logo
+    │   └── hero.png        # Hero image
+    ├── components/
+    │   ├── QuoteGenerator.tsx  # Main quote display & interaction component
+    │   └── QuoteGenerator.css  # QuoteGenerator styles
+    ├── data/
+    │   └── quotes.ts       # Quote interface & quotes data array
+    └── hooks/
+        └── useRandomQuote.ts   # Hook for random quote selection
 ```
 
 ## Key Patterns
-- **Entry flow**: `index.html` → `src/main.tsx` → `src/App.tsx`
+- **Entry flow**: `index.html` → `src/main.tsx` → `src/App.tsx` → `QuoteGenerator`
+- **Component structure**: Components in `src/components/`, hooks in `src/hooks/`, data in `src/data/`
 - **Styling**: Plain CSS (per-component + global) with CSS custom properties
 - **Assets**: Static files in `public/`, imported files in `src/assets/`
 - **TypeScript**: Strict mode with project references for separate app/node configs
