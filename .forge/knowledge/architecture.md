@@ -27,6 +27,9 @@ quote-generator/
     ├── App.css             # App-level styles
     ├── index.css           # Global styles & CSS custom properties
     ├── vite-env.d.ts       # Vite type declarations
+    ├── components/
+    │   ├── QuoteDisplay.tsx # Displays quote text + author (props: Quote)
+    │   └── QuoteDisplay.css # QuoteDisplay styles
     ├── types/
     │   └── Quote.ts        # Quote interface (text, author)
     ├── assets/
