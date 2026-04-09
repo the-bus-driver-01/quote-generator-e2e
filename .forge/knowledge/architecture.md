@@ -31,6 +31,12 @@ quote-generator/
     │   └── Quote.ts        # Quote interface (text, author)
     ├── data/
     │   └── quotes.ts       # Hardcoded array of 10 inspirational quotes
+    ├── utils/
+    │   └── randomQuote.ts  # getRandomQuote() — random selection avoiding consecutive duplicates
+    ├── hooks/
+    │   └── useRandomQuote.ts # useRandomQuote() — React hook for quote state + next()
+    ├── components/
+    │   └── QuoteGenerator.tsx # Quote display with "New Quote" button
     └── assets/
         ├── react.svg       # React logo
         ├── vite.svg        # Vite logo
