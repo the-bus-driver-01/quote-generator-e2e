@@ -4,4 +4,20 @@ import react from '@vitejs/plugin-react'
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [react()],
+  build: {
+    target: 'es2023',
+    modulePreload: { polyfill: false },
+    cssMinify: 'lightningcss',
+    reportCompressedSize: true,
+    chunkSizeWarningLimit: 200,
+    rollupOptions: {
+      output: {
+        manualChunks(id) {
+          if (id.includes('node_modules/react')) {
+            return 'react'
+          }
+        },
+      },
+    },
+  },
 })

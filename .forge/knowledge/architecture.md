@@ -64,6 +64,13 @@ quote-generator/
         └── QuoteGenerator.test.tsx # User flow tests
 ```
 
+## Build Optimization
+- **Target**: `es2023` (modern browsers only)
+- **JS minification**: esbuild (Vite default)
+- **CSS minification**: LightningCSS
+- **Chunk splitting**: React separated into its own vendor chunk for long-term caching
+- **Module preload polyfill**: disabled (not needed for modern browsers)
+
 ## Key Patterns
 - **Entry flow**: `index.html` → `src/main.tsx` → `src/App.tsx` → `QuoteGenerator` → `QuoteCard` → `QuoteDisplay` + `NewQuoteButton`
 - **Component structure**: Components in `src/components/`, hooks in `src/hooks/`, data in `src/data/`
@@ -77,6 +84,7 @@ quote-generator/
 | `dev` | `vite` | Start dev server |
 | `build` | `tsc -b && vite build` | Type-check and build for production |
 | `preview` | `vite preview` | Preview production build |
+| `build:preview` | `tsc -b && vite build && vite preview` | Build and preview in one step |
 | `lint` | `eslint .` | Lint all files |
 | `lint:fix` | `eslint . --fix` | Auto-fix lint issues |
 | `format` | `prettier --write "src/**/*.{ts,tsx,css,json}"` | Format source files |
