@@ -1,0 +1,43 @@
+.card {
+  background: var(--bg);
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+  padding: 48px 40px;
+  width: 100%;
+  max-width: 600px;
+  text-align: center;
+  transition: box-shadow 0.3s ease;
+}
+
+.card:hover {
+  box-shadow:
+    rgba(0, 0, 0, 0.15) 0 20px 25px -5px,
+    rgba(0, 0, 0, 0.08) 0 8px 10px -6px;
+}
+
+@media (prefers-color-scheme: dark) {
+  .card:hover {
+    box-shadow:
+      rgba(0, 0, 0, 0.5) 0 20px 25px -5px,
+      rgba(0, 0, 0, 0.3) 0 8px 10px -6px;
+  }
+}
+
+@media (max-width: 480px) {
+  .card {
+    padding: 32px 20px;
+    border-radius: 12px;
+  }
+}
+
+@media (min-width: 481px) and (max-width: 1024px) {
+  .card {
+    padding: 40px 32px;
+  }
+}
+
+@media (min-width: 1025px) {
+  .card {
+    max-width: 700px;
+  }
+}

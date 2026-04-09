@@ -1,7 +1,6 @@
 .quote-display {
-  max-width: 600px;
-  margin: 0 auto;
-  padding: 32px 24px;
+  margin: 0;
+  padding: 0;
   text-align: center;
   transition: opacity 0.3s ease-in-out;
 }

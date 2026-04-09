@@ -1,5 +1,7 @@
 import { quotes } from "../data/quotes";
 import { useRandomQuote } from "../hooks/useRandomQuote";
+import { QuoteCard } from "./QuoteCard";
+import { QuoteDisplay } from "./QuoteDisplay";
 import { NewQuoteButton } from './NewQuoteButton';
 import "./QuoteGenerator.css";
 
@@ -10,10 +12,9 @@ export function QuoteGenerator() {
 
   return (
     <div className="quote-generator">
-      <blockquote className="quote-text">
-        <p>{quote.text}</p>
-        <footer className="quote-author">&mdash; {quote.author}</footer>
-      </blockquote>
+      <QuoteCard>
+        <QuoteDisplay quote={quote} />
+      </QuoteCard>
       <NewQuoteButton onClick={next} />
     </div>
   );
