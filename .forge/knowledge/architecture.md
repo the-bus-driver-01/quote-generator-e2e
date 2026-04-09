@@ -43,11 +43,13 @@ quote-generator/
     ├── components/
     │   ├── QuoteGenerator.tsx  # Main quote display & interaction component
     │   ├── QuoteGenerator.css  # QuoteGenerator styles
+    │   ├── QuoteCard.tsx       # Card wrapper with white bg, shadow, rounded corners
     │   ├── NewQuoteButton.tsx  # Reusable button to trigger new quote selection
     │   └── NewQuoteButton.css  # NewQuoteButton styles
     ├── data/
     │   └── quotes.ts       # Quote interface & quotes data array
     ├── styles/
+    │   ├── QuoteCard.module.css # Card component styles (CSS Module)
     │   └── responsive.css  # Responsive breakpoints (480px, 1024px, 1025px+)
     ├── utils/
     │   └── randomQuote.ts  # getRandomQuote() — random selection avoiding consecutive duplicates
@@ -63,9 +65,9 @@ quote-generator/
 ```
 
 ## Key Patterns
-- **Entry flow**: `index.html` → `src/main.tsx` → `src/App.tsx` → `QuoteGenerator` → `NewQuoteButton`
+- **Entry flow**: `index.html` → `src/main.tsx` → `src/App.tsx` → `QuoteGenerator` → `QuoteCard` → `QuoteDisplay` + `NewQuoteButton`
 - **Component structure**: Components in `src/components/`, hooks in `src/hooks/`, data in `src/data/`
-- **Styling**: Plain CSS (per-component + global) with CSS custom properties
+- **Styling**: Plain CSS (per-component + global) with CSS custom properties; CSS Modules (`.module.css`) for scoped component styles
 - **Assets**: Static files in `public/`, imported files in `src/assets/`
 - **TypeScript**: Strict mode with project references for separate app/node configs
 
