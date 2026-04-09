@@ -6,7 +6,7 @@ import './App.css';
 
 function App() {
   return (
-    <>
+    <div className="gradient-bg">
       <section id="center">
         <div className="hero">
           <img src={heroImg} className="base" width="170" height="179" alt="" />
@@ -88,7 +88,7 @@ function App() {
 
       <div className="ticks"></div>
       <section id="spacer"></section>
-    </>
+    </div>
   );
 }
 
