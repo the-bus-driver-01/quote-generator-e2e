@@ -2,10 +2,17 @@ import { useState } from 'react';
 import reactLogo from './assets/react.svg';
 import viteLogo from './assets/vite.svg';
 import heroImg from './assets/hero.png';
+import { QuoteDisplay } from './components/QuoteDisplay';
+import { quotes } from './data/quotes';
 import './App.css';
 
 function App() {
-  const [count, setCount] = useState(0);
+  const [quoteIndex, setQuoteIndex] = useState(0);
+  const quote = quotes[quoteIndex];
+
+  function handleNewQuote() {
+    setQuoteIndex((prev) => (prev + 1) % quotes.length);
+  }
 
   return (
     <>
@@ -17,12 +24,10 @@ function App() {
         </div>
         <div>
           <h1>Quote Generator</h1>
-          <p>
-            Edit <code>src/App.tsx</code> and save to test <code>HMR</code>
-          </p>
         </div>
-        <button className="counter" onClick={() => setCount((count) => count + 1)}>
-          Count is {count}
+        <QuoteDisplay quote={quote} />
+        <button className="counter" onClick={handleNewQuote}>
+          New Quote
         </button>
       </section>
 
