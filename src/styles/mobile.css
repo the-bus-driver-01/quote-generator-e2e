@@ -1,0 +1,84 @@
+/* Mobile-specific styles — touch targets, readability, and small-screen polish */
+
+/* Ensure minimum touch target size (48×48px per WCAG 2.5.8) */
+@media (pointer: coarse) {
+  .new-quote-btn {
+    min-height: 48px;
+    min-width: 48px;
+    padding: 12px 28px;
+    font-size: 17px;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .new-quote-btn:active {
+    transform: scale(0.97);
+    transition: transform 0.1s ease;
+  }
+
+  #next-steps ul a {
+    min-height: 48px;
+    padding: 10px 14px;
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+/* Prevent text scaling issues on iOS */
+@media (max-width: 480px) {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  .quote-text p {
+    word-break: break-word;
+    overflow-wrap: anywhere;
+    hyphens: auto;
+  }
+
+  .quote-author {
+    font-size: 15px;
+    margin-top: 12px;
+  }
+}
+
+/* Landscape phone — constrain height and reduce spacing */
+@media (max-height: 500px) and (orientation: landscape) {
+  #center {
+    padding: 12px 20px;
+    gap: 10px;
+  }
+
+  .hero .base {
+    width: 80px;
+  }
+
+  h1 {
+    font-size: 24px;
+    margin: 8px 0;
+  }
+
+  .quote-generator {
+    padding: 16px 12px;
+    gap: 12px;
+  }
+
+  .quote-text {
+    font-size: 16px;
+  }
+
+  #spacer {
+    height: 16px;
+  }
+}
+
+/* Safe area insets for notched devices */
+@supports (padding: env(safe-area-inset-bottom)) {
+  #spacer {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+
+  #center {
+    padding-left: env(safe-area-inset-left);
+    padding-right: env(safe-area-inset-right);
+  }
+}
