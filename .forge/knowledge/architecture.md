@@ -13,11 +13,14 @@ quote-generator/
 ├── index.html              # HTML entry point (Vite SPA)
 ├── package.json
 ├── vite.config.ts          # Vite config with React plugin
+├── playwright.config.ts    # Playwright E2E config (4 browsers)
 ├── eslint.config.js        # ESLint flat config
 ├── .prettierrc             # Prettier config
 ├── tsconfig.json           # Root TS config (project references)
 ├── tsconfig.app.json       # App source TS config (src/)
 ├── tsconfig.node.json      # Build tool TS config (vite.config.ts)
+├── tests/
+│   └── cross-browser.spec.ts # Playwright cross-browser E2E tests
 ├── public/
 │   ├── favicon.svg         # Favicon
 │   └── icons.svg           # Icon sprites
@@ -61,6 +64,12 @@ quote-generator/
 - **Assets**: Static files in `public/`, imported files in `src/assets/`
 - **TypeScript**: Strict mode with project references for separate app/node configs
 
+## Testing
+- **Unit tests**: Vitest (`pnpm test`) — runs `src/**/*.test.ts`
+- **E2E / Cross-browser**: Playwright (`npx playwright test`) — runs `tests/*.spec.ts`
+- **Browsers tested**: Chromium (Chrome), Firefox, WebKit (Safari), Edge
+- **Playwright config**: `playwright.config.ts` — builds production bundle then serves via `vite preview` on port 4173
+
 ## NPM Scripts
 | Script | Command | Purpose |
 |--------|---------|---------|
@@ -72,3 +81,5 @@ quote-generator/
 | `format` | `prettier --write "src/**/*.{ts,tsx,css,json}"` | Format source files |
 | `format:check` | `prettier --check "src/**/*.{ts,tsx,css,json}"` | Check formatting |
 | `typecheck` | `tsc -b --noEmit` | Type-check without emitting |
+| `test` | `vitest run` | Run unit tests |
+| `test:e2e` | `playwright test` | Run cross-browser E2E tests |
