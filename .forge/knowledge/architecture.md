@@ -35,7 +35,9 @@ quote-generator/
     │   └── hero.png        # Hero image
     ├── components/
     │   ├── QuoteGenerator.tsx  # Main quote display & interaction component
-    │   └── QuoteGenerator.css  # QuoteGenerator styles
+    │   ├── QuoteGenerator.css  # QuoteGenerator styles
+    │   ├── NewQuoteButton.tsx  # Reusable button to trigger new quote selection
+    │   └── NewQuoteButton.css  # NewQuoteButton styles
     ├── data/
     │   └── quotes.ts       # Quote interface & quotes data array
     └── hooks/
@@ -43,7 +45,7 @@ quote-generator/
 ```
 
 ## Key Patterns
-- **Entry flow**: `index.html` → `src/main.tsx` → `src/App.tsx` → `QuoteGenerator`
+- **Entry flow**: `index.html` → `src/main.tsx` → `src/App.tsx` → `QuoteGenerator` → `NewQuoteButton`
 - **Component structure**: Components in `src/components/`, hooks in `src/hooks/`, data in `src/data/`
 - **Styling**: Plain CSS (per-component + global) with CSS custom properties
 - **Assets**: Static files in `public/`, imported files in `src/assets/`

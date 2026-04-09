@@ -1,4 +1,5 @@
 import { useRandomQuote } from '../hooks/useRandomQuote';
+import { NewQuoteButton } from './NewQuoteButton';
 import './QuoteGenerator.css';
 
 export function QuoteGenerator() {
@@ -8,9 +9,7 @@ export function QuoteGenerator() {
     <div className="quote-generator">
       <blockquote className="quote-text">{quote.text}</blockquote>
       <p className="quote-author">&mdash; {quote.author}</p>
-      <button className="new-quote-btn" onClick={newQuote}>
-        New Quote
-      </button>
+      <NewQuoteButton onClick={newQuote} />
     </div>
   );
 }
