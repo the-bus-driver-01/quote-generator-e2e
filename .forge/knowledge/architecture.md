@@ -1,111 +1,163 @@
 # Architecture
 
-## Tech Stack
-- **Build Tool**: Vite 8
-- **Framework**: React 19 with TypeScript 6
-- **Testing**: Vitest 4 + Testing Library (React, jest-dom, user-event) + jsdom; Playwright (E2E, mobile device emulation)
-- **Linting**: ESLint 9 (flat config)
-- **Formatting**: Prettier 3
-- **Module System**: ESM (`"type": "module"`)
+## Component Diagram
 
-## Project Structure
-```
-quote-generator/
-├── index.html              # HTML entry point (Vite SPA)
-├── package.json
-├── vite.config.ts          # Vite config with React plugin
-├── playwright.config.ts    # Playwright E2E config (4 browsers)
-├── eslint.config.js        # ESLint flat config
-├── .prettierrc             # Prettier config
-├── tsconfig.json           # Root TS config (project references)
-├── tsconfig.app.json       # App source TS config (src/)
-├── tsconfig.node.json      # Build tool TS config (vite.config.ts)
-├── tests/
-│   ├── cross-browser.spec.ts      # Playwright cross-browser E2E tests
-│   ├── mobile-responsive.spec.ts  # Playwright E2E mobile responsiveness tests
-│   └── production.spec.ts         # Playwright production smoke tests
-├── public/
-│   ├── favicon.svg         # Favicon
-│   └── icons.svg           # Icon sprites
-└── src/
-    ├── main.tsx            # App entry — renders <App /> into #root
-    ├── App.tsx             # Root component (renders QuoteGenerator)
-    ├── App.css             # App-level styles
-    ├── index.css           # Global styles & CSS custom properties
-    ├── vite-env.d.ts       # Vite type declarations
-    ├── components/
-    │   ├── QuoteDisplay.tsx # Displays quote text + author (props: Quote)
-    │   └── QuoteDisplay.css # QuoteDisplay styles
-    ├── types/
-    │   └── Quote.ts        # Quote interface (text, author)
-    ├── assets/
-    │   ├── react.svg       # React logo
-    │   ├── vite.svg        # Vite logo
-    │   └── hero.png        # Hero image
-    ├── styles/
-    │   ├── globals.css         # Box-sizing reset & global defaults
-    │   └── gradient.css        # Purple-to-blue gradient background
-    ├── components/
-    │   ├── QuoteGenerator.tsx  # Main quote display & interaction component
-    │   ├── QuoteGenerator.css  # QuoteGenerator styles
-    │   ├── QuoteCard.tsx       # Card wrapper with white bg, shadow, rounded corners
-    │   ├── NewQuoteButton.tsx  # Reusable button to trigger new quote selection
-    │   └── NewQuoteButton.css  # NewQuoteButton styles
-    ├── data/
-    │   └── quotes.ts       # Quote interface & quotes data array
-    ├── styles/
-    │   ├── QuoteCard.module.css # Card component styles (CSS Module)
-    │   ├── responsive.css  # Responsive breakpoints (480px, 1024px, 1025px+)
-    │   └── mobile.css      # Mobile touch targets, safe-area insets, landscape
-    ├── utils/
-    │   └── randomQuote.ts  # getRandomQuote() — random selection avoiding consecutive duplicates
-    ├── hooks/
-    │   └── useRandomQuote.ts # useRandomQuote() — React hook for quote state + next()
-    ├── tests/
-    │   ├── setup.ts                  # Test setup (jest-dom matchers)
-    │   ├── randomQuote.test.ts       # Unit tests for getRandomQuote
-    │   ├── QuoteGenerator.test.tsx   # Component tests for QuoteGenerator
-    │   └── mobile-responsive.test.ts # CSS rule validation for mobile/responsive
-    └── __tests__/
-        ├── randomQuote.test.ts   # Integration tests with real quotes data
-        └── QuoteGenerator.test.tsx # User flow tests
+```mermaid
+graph TD
+    index.html --> main.tsx
+    main.tsx --> App.tsx
+    App.tsx --> QuoteGenerator.tsx
+
+    QuoteGenerator.tsx --> QuoteCard.tsx
+    QuoteGenerator.tsx --> NewQuoteButton.tsx
+    QuoteCard.tsx --> QuoteDisplay.tsx
+
+    QuoteGenerator.tsx --> useRandomQuote.ts
+    useRandomQuote.ts --> randomQuote.ts
+    randomQuote.ts --> quotes.ts
+    quotes.ts --> Quote.ts
+
+    subgraph Components
+        QuoteGenerator.tsx
+        QuoteCard.tsx
+        QuoteDisplay.tsx
+        NewQuoteButton.tsx
+    end
+
+    subgraph Data & Logic
+        useRandomQuote.ts
+        randomQuote.ts
+        quotes.ts
+        Quote.ts
+    end
+
+    subgraph Styles
+        globals.css
+        gradient.css
+        responsive.css
+        mobile.css
+        QuoteCard.module.css
+    end
+
+    main.tsx --> globals.css
+    main.tsx --> gradient.css
+    main.tsx --> responsive.css
+    main.tsx --> mobile.css
 ```
 
-## Build Optimization
-- **Target**: `es2023` (modern browsers only)
-- **JS minification**: esbuild (Vite default)
-- **CSS minification**: LightningCSS
-- **Chunk splitting**: React separated into its own vendor chunk for long-term caching
-- **Module preload polyfill**: disabled (not needed for modern browsers)
+## Components
 
-## Key Patterns
-- **Entry flow**: `index.html` → `src/main.tsx` → `src/App.tsx` → `QuoteGenerator` → `QuoteCard` → `QuoteDisplay` + `NewQuoteButton`
-- **Component structure**: Components in `src/components/`, hooks in `src/hooks/`, data in `src/data/`
-- **Styling**: Plain CSS (per-component + global) with CSS custom properties; CSS Modules (`.module.css`) for scoped component styles
-- **Assets**: Static files in `public/`, imported files in `src/assets/`
-- **TypeScript**: Strict mode with project references for separate app/node configs
+### App
+- **Files:** `src/App.tsx`, `src/App.css`
+- **Purpose:** Root component, renders QuoteGenerator
+- **Key interfaces:** None (top-level)
+- **Added by:** TASK-001, updated TASK-005/007/009
+
+### QuoteGenerator
+- **Files:** `src/components/QuoteGenerator.tsx`, `src/components/QuoteGenerator.css`
+- **Purpose:** Orchestrates quote display — connects hook state to child components
+- **Key interfaces:** Uses `useRandomQuote(quotes)` → `{ quote, next }`
+- **Added by:** TASK-005/006, updated TASK-008/010
+
+### QuoteCard
+- **Files:** `src/components/QuoteCard.tsx`, `src/styles/QuoteCard.module.css`
+- **Purpose:** Card wrapper with white background, shadow, hover effect (CSS Modules)
+- **Key interfaces:** `{ children: ReactNode }`
+- **Added by:** TASK-010
+
+### QuoteDisplay
+- **Files:** `src/components/QuoteDisplay.tsx`, `src/components/QuoteDisplay.css`
+- **Purpose:** Renders quote text (blockquote) and author (footer with em-dash)
+- **Key interfaces:** `{ quote: Quote }`
+- **Added by:** TASK-007
+
+### NewQuoteButton
+- **Files:** `src/components/NewQuoteButton.tsx`, `src/components/NewQuoteButton.css`
+- **Purpose:** Button to trigger new random quote selection
+- **Key interfaces:** `{ onClick: () => void }`
+- **Added by:** TASK-008
+
+## Data & Logic
+
+### Quote Type
+- **Files:** `src/types/Quote.ts`
+- **Purpose:** TypeScript interface `{ text: string; author: string }`
+- **Added by:** TASK-004
+
+### Quotes Dataset
+- **Files:** `src/data/quotes.ts`
+- **Purpose:** Array of 14 inspirational quotes
+- **Added by:** TASK-004, expanded TASK-005
+
+### Random Quote Utility
+- **Files:** `src/utils/randomQuote.ts`
+- **Purpose:** `getRandomQuote(quotes, current?)` — selects random quote, avoids consecutive duplicates
+- **Added by:** TASK-006
+
+### useRandomQuote Hook
+- **Files:** `src/hooks/useRandomQuote.ts`
+- **Purpose:** React hook managing quote state. Returns `{ quote, next }`
+- **Added by:** TASK-005/006
+
+## Styles
+
+### Global Styles
+- **Files:** `src/styles/globals.css`, `src/index.css`
+- **Purpose:** CSS reset, custom properties (`--bg`, `--accent`, `--text`, etc.)
+- **Added by:** TASK-001/009
+
+### Gradient Background
+- **Files:** `src/styles/gradient.css`
+- **Purpose:** Purple-to-blue gradient (135deg, `#7b2ff7` → `#2a7bff`), fixed attachment
+- **Added by:** TASK-009
+
+### Responsive Layout
+- **Files:** `src/styles/responsive.css`
+- **Purpose:** Three breakpoints: ≤480px (phone), 481–1024px (tablet), ≥1025px (desktop)
+- **Added by:** TASK-011
+
+### Mobile Optimizations
+- **Files:** `src/styles/mobile.css`
+- **Purpose:** Touch targets (48px min), tap highlight, safe-area insets, landscape
+- **Added by:** TASK-014
+
+## Build Configuration
+
+- **Files:** `vite.config.ts`
+- **Target:** es2023 (modern browsers)
+- **JS minification:** esbuild (Vite default)
+- **CSS minification:** LightningCSS
+- **Chunk splitting:** React vendor chunk for long-term caching
+- **Module preload polyfill:** disabled
+- **Added by:** TASK-001, optimized TASK-015
 
 ## Testing
-- **Unit tests**: Vitest (`pnpm test`) — runs `src/**/*.test.ts`
-- **E2E / Cross-browser**: Playwright (`npx playwright test`) — runs `tests/*.spec.ts`
-- **Production smoke tests**: Playwright (`npx playwright test --project=production`) — runs `tests/production.spec.ts`
-  - Uses `PRODUCTION_URL` env var for real deployments, falls back to local preview server
-- **Browsers tested**: Chromium (Chrome), Firefox, WebKit (Safari), Edge
-- **Playwright config**: `playwright.config.ts` — builds production bundle then serves via `vite preview` on port 4173; webServer is skipped when `PRODUCTION_URL` is set
+
+### Unit Tests (Vitest)
+- **Files:** `vitest.config.ts`, `src/tests/setup.ts`, `src/tests/*.test.ts`, `src/__tests__/*.test.ts`
+- **Coverage:** 86% statements, jsdom environment
+- **Added by:** TASK-012, expanded TASK-014/017
+
+### E2E Tests (Playwright)
+- **Files:** `playwright.config.ts`, `tests/cross-browser.spec.ts`, `tests/mobile-responsive.spec.ts`, `tests/production.spec.ts`
+- **Browsers:** Chromium, Firefox, WebKit, Edge + mobile devices
+- **Production mode:** `PRODUCTION_URL` env var or local preview server fallback
+- **Added by:** TASK-013/014/017
 
 ## NPM Scripts
-| Script | Command | Purpose |
-|--------|---------|---------|
-| `dev` | `vite` | Start dev server |
-| `build` | `tsc -b && vite build` | Type-check and build for production |
-| `preview` | `vite preview` | Preview production build |
-| `build:preview` | `tsc -b && vite build && vite preview` | Build and preview in one step |
-| `lint` | `eslint .` | Lint all files |
-| `lint:fix` | `eslint . --fix` | Auto-fix lint issues |
-| `format` | `prettier --write "src/**/*.{ts,tsx,css,json}"` | Format source files |
-| `format:check` | `prettier --check "src/**/*.{ts,tsx,css,json}"` | Check formatting |
-| `typecheck` | `tsc -b --noEmit` | Type-check without emitting |
-| `test` | `vitest run` | Run unit tests |
-| `test:watch` | `vitest` | Run tests in watch mode |
-| `test:coverage` | `vitest run --coverage` | Run tests with coverage report |
-| `test:e2e` | `playwright test` | Run cross-browser E2E tests |
+
+| Script          | Command                                | Added by |
+|-----------------|----------------------------------------|----------|
+| `dev`           | `vite`                                 | TASK-001 |
+| `build`         | `tsc -b && vite build`                 | TASK-001 |
+| `preview`       | `vite preview`                         | TASK-001 |
+| `build:preview` | `tsc -b && vite build && vite preview` | TASK-015 |
+| `lint`          | `eslint .`                             | TASK-003 |
+| `lint:fix`      | `eslint . --fix`                       | TASK-003 |
+| `format`        | `prettier --write ...`                 | TASK-003 |
+| `format:check`  | `prettier --check ...`                 | TASK-003 |
+| `typecheck`     | `tsc -b --noEmit`                      | TASK-003 |
+| `test`          | `vitest run`                           | TASK-012 |
+| `test:watch`    | `vitest`                               | TASK-012 |
+| `test:coverage` | `vitest run --coverage`                | TASK-012 |
+| `test:e2e`      | `playwright test`                      | TASK-013 |
