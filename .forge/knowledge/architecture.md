@@ -3,6 +3,7 @@
 ## Tech Stack
 - **Build Tool**: Vite 8
 - **Framework**: React 19 with TypeScript 6
+- **Testing**: Vitest 4 + Testing Library (React, jest-dom, user-event) + jsdom
 - **Linting**: ESLint 9 (flat config)
 - **Formatting**: Prettier 3
 - **Module System**: ESM (`"type": "module"`)
@@ -50,8 +51,15 @@ quote-generator/
     │   └── responsive.css  # Responsive breakpoints (480px, 1024px, 1025px+)
     ├── utils/
     │   └── randomQuote.ts  # getRandomQuote() — random selection avoiding consecutive duplicates
-    └── hooks/
-        └── useRandomQuote.ts # useRandomQuote() — React hook for quote state + next()
+    ├── hooks/
+    │   └── useRandomQuote.ts # useRandomQuote() — React hook for quote state + next()
+    ├── tests/
+    │   ├── setup.ts              # Test setup (jest-dom matchers)
+    │   ├── randomQuote.test.ts   # Unit tests for getRandomQuote
+    │   └── QuoteGenerator.test.tsx # Component tests for QuoteGenerator
+    └── __tests__/
+        ├── randomQuote.test.ts   # Integration tests with real quotes data
+        └── QuoteGenerator.test.tsx # User flow tests
 ```
 
 ## Key Patterns
@@ -72,3 +80,6 @@ quote-generator/
 | `format` | `prettier --write "src/**/*.{ts,tsx,css,json}"` | Format source files |
 | `format:check` | `prettier --check "src/**/*.{ts,tsx,css,json}"` | Check formatting |
 | `typecheck` | `tsc -b --noEmit` | Type-check without emitting |
+| `test` | `vitest run` | Run tests once |
+| `test:watch` | `vitest` | Run tests in watch mode |
+| `test:coverage` | `vitest run --coverage` | Run tests with coverage report |
