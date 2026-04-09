@@ -22,6 +22,10 @@ quote-generator/
     ├── App.css             # Component styles
     ├── index.css           # Global styles
     ├── vite-env.d.ts       # Vite type declarations
+    ├── types/
+    │   └── Quote.ts        # Quote interface (text, author)
+    ├── data/
+    │   └── quotes.ts       # Hardcoded array of 10 inspirational quotes
     └── assets/
         └── react.svg       # Imported asset
 ```
