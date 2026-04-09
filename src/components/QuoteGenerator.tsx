@@ -1,14 +1,19 @@
-import { useRandomQuote } from '../hooks/useRandomQuote';
-import './QuoteGenerator.css';
+import { quotes } from "../data/quotes";
+import { useRandomQuote } from "../hooks/useRandomQuote";
+import "./QuoteGenerator.css";
 
 export function QuoteGenerator() {
-  const { quote, newQuote } = useRandomQuote();
+  const { quote, next } = useRandomQuote(quotes);
+
+  if (!quote) return null;
 
   return (
     <div className="quote-generator">
-      <blockquote className="quote-text">{quote.text}</blockquote>
-      <p className="quote-author">&mdash; {quote.author}</p>
-      <button className="new-quote-btn" onClick={newQuote}>
+      <blockquote className="quote-text">
+        <p>{quote.text}</p>
+        <footer className="quote-author">&mdash; {quote.author}</footer>
+      </blockquote>
+      <button className="new-quote-btn" onClick={next}>
         New Quote
       </button>
     </div>

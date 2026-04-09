@@ -38,8 +38,10 @@ quote-generator/
     │   └── QuoteGenerator.css  # QuoteGenerator styles
     ├── data/
     │   └── quotes.ts       # Quote interface & quotes data array
+    ├── utils/
+    │   └── randomQuote.ts  # getRandomQuote() — random selection avoiding consecutive duplicates
     └── hooks/
-        └── useRandomQuote.ts   # Hook for random quote selection
+        └── useRandomQuote.ts # useRandomQuote() — React hook for quote state + next()
 ```
 
 ## Key Patterns
