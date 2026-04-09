@@ -4,6 +4,7 @@ import './styles/globals.css';
 import './styles/gradient.css';
 import './index.css';
 import './styles/responsive.css';
+import './styles/mobile.css';
 import App from './App.tsx';
 
 createRoot(document.getElementById('root')!).render(

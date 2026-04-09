@@ -3,7 +3,7 @@
 ## Tech Stack
 - **Build Tool**: Vite 8
 - **Framework**: React 19 with TypeScript 6
-- **Testing**: Vitest 4 + Testing Library (React, jest-dom, user-event) + jsdom
+- **Testing**: Vitest 4 + Testing Library (React, jest-dom, user-event) + jsdom; Playwright (E2E, mobile device emulation)
 - **Linting**: ESLint 9 (flat config)
 - **Formatting**: Prettier 3
 - **Module System**: ESM (`"type": "module"`)
@@ -21,7 +21,8 @@ quote-generator/
 ├── tsconfig.app.json       # App source TS config (src/)
 ├── tsconfig.node.json      # Build tool TS config (vite.config.ts)
 ├── tests/
-│   └── cross-browser.spec.ts # Playwright cross-browser E2E tests
+│   ├── cross-browser.spec.ts      # Playwright cross-browser E2E tests
+│   └── mobile-responsive.spec.ts  # Playwright E2E mobile responsiveness tests
 ├── public/
 │   ├── favicon.svg         # Favicon
 │   └── icons.svg           # Icon sprites
@@ -53,15 +54,17 @@ quote-generator/
     │   └── quotes.ts       # Quote interface & quotes data array
     ├── styles/
     │   ├── QuoteCard.module.css # Card component styles (CSS Module)
-    │   └── responsive.css  # Responsive breakpoints (480px, 1024px, 1025px+)
+    │   ├── responsive.css  # Responsive breakpoints (480px, 1024px, 1025px+)
+    │   └── mobile.css      # Mobile touch targets, safe-area insets, landscape
     ├── utils/
     │   └── randomQuote.ts  # getRandomQuote() — random selection avoiding consecutive duplicates
     ├── hooks/
     │   └── useRandomQuote.ts # useRandomQuote() — React hook for quote state + next()
     ├── tests/
-    │   ├── setup.ts              # Test setup (jest-dom matchers)
-    │   ├── randomQuote.test.ts   # Unit tests for getRandomQuote
-    │   └── QuoteGenerator.test.tsx # Component tests for QuoteGenerator
+    │   ├── setup.ts                  # Test setup (jest-dom matchers)
+    │   ├── randomQuote.test.ts       # Unit tests for getRandomQuote
+    │   ├── QuoteGenerator.test.tsx   # Component tests for QuoteGenerator
+    │   └── mobile-responsive.test.ts # CSS rule validation for mobile/responsive
     └── __tests__/
         ├── randomQuote.test.ts   # Integration tests with real quotes data
         └── QuoteGenerator.test.tsx # User flow tests
