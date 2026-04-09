@@ -33,6 +33,9 @@ quote-generator/
     │   ├── react.svg       # React logo
     │   ├── vite.svg        # Vite logo
     │   └── hero.png        # Hero image
+    ├── styles/
+    │   ├── globals.css         # Box-sizing reset & global defaults
+    │   └── gradient.css        # Purple-to-blue gradient background
     ├── components/
     │   ├── QuoteGenerator.tsx  # Main quote display & interaction component
     │   └── QuoteGenerator.css  # QuoteGenerator styles
