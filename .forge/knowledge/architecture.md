@@ -43,6 +43,8 @@ quote-generator/
     │   └── NewQuoteButton.css  # NewQuoteButton styles
     ├── data/
     │   └── quotes.ts       # Quote interface & quotes data array
+    ├── styles/
+    │   └── responsive.css  # Responsive breakpoints (480px, 1024px, 1025px+)
     ├── utils/
     │   └── randomQuote.ts  # getRandomQuote() — random selection avoiding consecutive duplicates
     └── hooks/
