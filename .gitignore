@@ -45,3 +45,12 @@ coverage
 /playwright-report/
 /blob-report/
 /playwright/.cache/
+
+# Forge runtime files (managed by orchestrator, not code)
+.forge/tasks.yaml
+.forge/state.log
+.forge/session-state.json
+.forge/forge.log
+.forge/PROGRESS.md
+.forge/pipeline-state.yaml
+.worktrees/
